@@ -1,20 +1,31 @@
+import java.util.LinkedList;
+
 class MyQueue<T> {
+    private LinkedList<T> queue;  // 使用 LinkedList 作為內部存放容器
 
     public MyQueue() {
+        queue = new LinkedList<>();
     }
 
+    // 入隊
     public void enqueue(T item) {
+        queue.addLast(item);
     }
 
+    // 出隊
     public T dequeue() {
-        return queue.first();
+        if (isEmpty()) {
+            return null; // 或丟出例外也可以
+        }
+        return queue.removeFirst();
     }
-    
+
+    // 是否為空
     public boolean isEmpty() {
         return queue.isEmpty();
     }
 
-    // 返回队列中的元素数量
+    // 返回隊列大小
     public int size() {
         return queue.size();
     }
@@ -23,10 +34,20 @@ class MyQueue<T> {
 public class QueueExample {
     public static void main(String[] args) {
         MyQueue<Integer> intQueue = new MyQueue<>();
-        //do some test if needed
+        intQueue.enqueue(10);
+        intQueue.enqueue(20);
+        intQueue.enqueue(30);
+
+        System.out.println(intQueue.dequeue()); // 10
+        System.out.println(intQueue.size());    // 2
+
+        MyQueue<Person> personQueue = new MyQueue<>();
+        personQueue.enqueue(new Person("Alice", 25));
+        personQueue.enqueue(new Person("Bob", 30));
+
+        System.out.println(personQueue.dequeue()); // Person{name='Alice', age=25}
     }
 }
-
 
 //我的Junit測試會測這個Object，這邊以下請不要修改
 //---------------------------------------------------------------------------------
